@@ -268,7 +268,7 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
       </div>
       <div class="card" id="voC">
         <h3>Aussprache</h3>
-        <p class="muted">Choose the voice that reads every word. Recorded with ElevenLabs.</p>
+        <p class="muted">Two native German voices read every word and sentence. Recorded with ElevenLabs. Tap “langsam” in listening questions to slow it down.</p>
         <div class="seg" id="seg"></div>
       </div>
       <div class="card">
@@ -489,7 +489,7 @@ const unitBy=id=>UNITS.find(u=>u.id===id);
 /* ---------- speech ---------- */
 let TTS=null;
 const AUDIO=true;
-const VOICES=[['f','Frauenstimme'],['m','Männerstimme']];
+const VOICES=[['f','Susi'],['m','Ben']];
 const IDBY=Object.fromEntries(ALL.map(i=>[i.de,i.id]));
 let VOICE='f';try{const v=localStorage.getItem('restaurantdeutsch-voice');if(VOICES.some(x=>x[0]===v))VOICE=v}catch(e){}
 const au=new Audio();au.preload='auto';
