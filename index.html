@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Restaurantdeutsch</title>
-<meta name="claude:search" content="A Duolingo-style course for learning restaurant German at A1 level: getting a table, reading the menu, food, drinks, ordering, paying and simple grammar. Learners start with a placement pretest, then work through short lessons with multiple choice, word tiles, typing, matching and listening, review with spaced repetition and take a final test. It looks like a cosy German Gasthaus with a checked tablecloth, schnitzel and a beer.">
+<meta name="claude:search" content="A Duolingo-style course for learning restaurant German at A1 level: getting a table, reading the menu, food, drinks, ordering, paying and simple grammar. Learners start with a placement pretest, then work through short lessons with multiple choice, word tiles, typing, matching and listening to recorded German voices, review with spaced repetition and take a final test. It looks like a cosy German Gasthaus with a checked tablecloth, schnitzel and a beer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -114,6 +114,10 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
 .tts .spk{display:inline-grid}
 .spk svg{width:24px;height:24px;fill:currentColor}
 .foot{font-size:14px;color:var(--mute);margin-top:18px}
+.seg{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.seg button{flex:1 1 120px;min-height:46px;border-radius:12px;border:2px solid var(--tileb);background:var(--tile);box-shadow:0 3px 0 var(--tileb);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg button svg{width:20px;height:20px;fill:currentColor}
+.seg button[aria-pressed=true]{border-color:var(--pine);background:var(--okb);box-shadow:0 3px 0 var(--pine);color:var(--oki)}
 
 /* lesson */
 #ls{position:fixed;inset:0;background:var(--bg);z-index:50;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -261,6 +265,11 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
         <h3>Tagesziel</h3>
         <p class="muted" id="gT">0 of 30 XP today</p>
         <div class="bar"><i id="gB" style="width:0"></i></div>
+      </div>
+      <div class="card" id="voC">
+        <h3>Aussprache</h3>
+        <p class="muted">Choose the voice that reads every word. Recorded with ElevenLabs.</p>
+        <div class="seg" id="seg"></div>
       </div>
       <div class="card">
         <h3>Wiederholen</h3>
@@ -479,7 +488,20 @@ const unitBy=id=>UNITS.find(u=>u.id===id);
 
 /* ---------- speech ---------- */
 let TTS=null;
-function say(text,slow){if(!TTS||!text)return;TTS.speak(text,{language:'de',rate:slow?0.72:1}).catch(()=>{})}
+const AUDIO=true;
+const VOICES=[['f','Frauenstimme'],['m','Männerstimme']];
+const IDBY=Object.fromEntries(ALL.map(i=>[i.de,i.id]));
+let VOICE='f';try{const v=localStorage.getItem('restaurantdeutsch-voice');if(VOICES.some(x=>x[0]===v))VOICE=v}catch(e){}
+const au=new Audio();au.preload='auto';
+const canSay=()=>AUDIO||!!TTS;
+function ttsSay(text,slow){if(!TTS)return;TTS.speak(text,{language:'de',rate:slow?0.72:1}).catch(()=>{})}
+function say(text,slow){
+ if(!text)return;
+ const id=IDBY[text];
+ if(!AUDIO||!id){ttsSay(text,slow);return}
+ try{au.pause();au.src=`audio/${VOICE}/${id}.mp3`;au.defaultPlaybackRate=au.playbackRate=slow?0.75:1;au.preservesPitch=true;au.play().catch(()=>ttsSay(text,slow))}catch(e){ttsSay(text,slow)}
+}
+function drawVoices(){$('#seg').innerHTML=VOICES.map(([k,n])=>`<button data-v="${k}" aria-pressed="${k===VOICE}">${SPK}${esc(n)}</button>`).join('')}
 const spk=(t,cls='')=>`<button class="spk ${cls}" data-say="${esc(t)}" aria-label="Anhören: ${esc(t)}">${SPK}</button>`;
 
 /* ---------- home ---------- */
@@ -517,6 +539,7 @@ function renderHome(){
  const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];let c='';
  for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),on=st.days[k]>0,td=i===0;c+=`<span class="${on?'on ':''}${td?'td':''}" title="${d.getDate()}.${d.getMonth()+1}.${on?' · geübt':''}"><small>${WD[d.getDay()]}</small>${d.getDate()}</span>`}
  $('#days').innerHTML=c;
+ drawVoices();
  // path
  const O=[0,.8,1,.4,-.4,-1,-.8];
  const next=recUnit();
@@ -554,7 +577,7 @@ function extraTiles(it){
 }
 function mk(it,lvl,force){
  if(it.k==='g')return{t:'mc',id:it.id,u:it.u,ins:'Ergänze den Satz',gap:1,q:it.q,opts:shuffle(it.o),a:it.a,sub:it.en,tip:it.why,full:it.de};
- const T=TTS?['listen']:[],nt=tok(it.de).length;
+ const T=canSay()?['listen']:[],nt=tok(it.de).length;
  let ty=force;
  if(!ty){
   if(it.k==='n')ty=lvl<1?['de2en','en2de','art']:lvl<3?['en2de','art','type','de2en',...T]:['type','art','type',...T];
@@ -610,7 +633,7 @@ function show(){
  skip.hidden=L.m!=='pre';
  let h=`<div class="lw">${L.m==='pre'?`<span class="tag pre">Vortest · ${L.i+1} von ${L.q.length}</span>`:''}${ex.re?'<span class="tag">Noch einmal</span>':''}<h2>${esc(ex.ins)}</h2>`;
  if(ex.t==='mc'){
-  if(ex.say&&TTS)h+=`<div class="pr"><button class="big" data-say="${esc(ex.say)}" aria-label="Anhören">${SPK}</button><button class="slow" data-say="${esc(ex.say)}" data-slow="1">langsam</button></div>`;
+  if(ex.say&&canSay())h+=`<div class="pr"><button class="big" data-say="${esc(ex.say)}" aria-label="Anhören">${SPK}</button><button class="slow" data-say="${esc(ex.say)}" data-slow="1">langsam</button></div>`;
   else h+=`<div class="pr">${ex.qde||ex.say?spk(ex.q):''}<p class="q" id="qq">${ex.gap?gapHTML(ex.q,L.sel!=null?ex.opts[L.sel]:''):esc(ex.q)}</p>${ex.sub?`<p class="sub">${esc(ex.sub)}</p>`:''}</div>`;
   h+=`<div class="opts">${ex.opts.map((o,i)=>`<button class="opt${L.sel===i?' sel':''}" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
  }else if(ex.t==='type'){
@@ -625,7 +648,7 @@ function show(){
  if(ex.t==='build')drawBuild(ex);
  if(ex.t==='match'){drawMatch(ex);go.style.visibility='hidden'}
  if(ex.t==='type'){const a=$('#ans');a.addEventListener('input',ready);a.focus({preventScroll:true})}
- if(ex.say&&TTS)say(ex.say);
+ if(ex.say&&canSay())say(ex.say);
  ready();
 }
 function ready(){
@@ -713,7 +736,7 @@ function finish(){
 }
 
 /* ---------- events ---------- */
-document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,!!s.dataset.slow);return}const g=e.target.closest('[data-go]');if(g&&g.dataset.go==='pre')start('pre')});
+document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(v){VOICE=v.dataset.v;try{localStorage.setItem('restaurantdeutsch-voice',VOICE)}catch(x){}drawVoices();say('Guten Appetit!');return}const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,!!s.dataset.slow);return}const g=e.target.closest('[data-go]');if(g&&g.dataset.go==='pre')start('pre')});
 $('#path').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)start('unit',b.dataset.u)});
 $('#rB').addEventListener('click',()=>start('review'));
 $('#tB').addEventListener('click',()=>start('test'));
@@ -763,6 +786,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- boot ---------- */
+if(AUDIO)document.body.classList.add('tts');
 renderHome();
 const H=window.claude&&window.claude.hot;
 if(H&&H.snapshot)H.snapshot(()=>({L:L&&!L.fin?L:null}));
@@ -770,7 +794,7 @@ function boot(d){if(d&&d.L&&d.L.q){L=d.L;L.ck=false;openLesson();show()}}
 if(H&&H.ready)H.ready(boot);else boot(H&&H.data||{});
 
 (async()=>{try{TTS=await window.claude?.use?.('tts')}catch(e){TTS=null}
- if(TTS){document.documentElement.classList.add('tts');document.body.classList.add('tts')}
+ if(TTS||AUDIO){document.documentElement.classList.add('tts');document.body.classList.add('tts')}
  else{const h=document.querySelector('.sayhint');if(h)h.remove()}})();
 
 (async()=>{
