@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weihnachtsdeutsch</title>
-<meta name="claude:search" content="A Duolingo-style course for learning Christmas German at A1 level: words, phrases, sentences and simple grammar for the Christmas market, the tree, food, holidays and greetings. Learners work through short lessons with multiple choice, word tiles, typing, matching and listening, then review with spaced repetition and take a Christmas test. It looks like a festive red and pine-green Christmas market with an Advent calendar of practice days.">
+<title>Restaurantdeutsch</title>
+<meta name="claude:search" content="A Duolingo-style course for learning restaurant German at A1 level: getting a table, reading the menu, food, drinks, ordering, paying and simple grammar. Learners start with a placement pretest, then work through short lessons with multiple choice, word tiles, typing, matching and listening, review with spaced repetition and take a final test. It looks like a cosy German Gasthaus with a checked tablecloth, schnitzel and a beer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#221817,#f2eee8);--mute:light-dark(#6e605d,#a6b4ab);
---line:light-dark(#efe5e1,#22352b);--card:light-dark(#fbf5f2,#152520);--hero:light-dark(#a3161c,#5c0d11);
---red:#b3191f;--redd:#7e1015;--pine:#1f6b45;--pined:#134a2f;--gold:#f0b429;--goldd:#b57d08;
---okb:light-dark(#dcf3e4,#153826);--oki:light-dark(#17663a,#8fe2ad);--badb:light-dark(#fde3e2,#3e1616);--badi:light-dark(#a3161c,#ff9f9a);
---tile:light-dark(#ffffff,#1b2e26);--tileb:light-dark(#e2d8d4,#2c4438)}
+--bg:light-dark(#ffffff,#16110d);--ink:light-dark(#241a14,#f3eee8);--mute:light-dark(#6f6158,#b3a79c);
+--line:light-dark(#efe7e1,#2e241c);--card:light-dark(#faf5f1,#211912);--hero:light-dark(#3d2618,#24170e);
+--red:#c8312b;--redd:#8f1f1a;--pine:#2f6b4f;--pined:#1d4a35;--gold:#e8b923;--goldd:#a98410;
+--okb:light-dark(#dcf3e4,#153826);--oki:light-dark(#17663a,#8fe2ad);--badb:light-dark(#fde3e2,#3e1616);--badi:light-dark(#b0241f,#ff9f9a);
+--tile:light-dark(#ffffff,#251c15);--tileb:light-dark(#e3d9d2,#3d3026)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2,h3{margin:0;line-height:1.1}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
@@ -29,21 +29,23 @@ svg{display:block}
 /* hero */
 .hero{background:var(--hero);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
 .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);border-radius:99px;padding:6px 12px 6px 8px;font-weight:800;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:99px;padding:6px 12px 6px 8px;font-weight:800;font-size:15px}
 .chip svg{width:20px;height:20px}
 .top claude-share{margin-left:auto}
 .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:end}
 h1{font:700 clamp(44px,7vw,72px)/1 "Grenze Gotisch",Georgia,serif;letter-spacing:.5px}
-.lead{font-size:17px;max-width:34em;margin:10px 0 18px;color:#ffe9e6}
-.cd{display:flex;align-items:baseline;gap:12px;margin-bottom:clamp(20px,4vw,48px)}
-.cd b{font:900 clamp(56px,9vw,88px)/.9 Nunito,sans-serif;color:var(--gold)}
-.cd span{font-weight:800;font-size:19px;line-height:1.2}
+.lead{font-size:17px;max-width:34em;margin:10px 0 18px;color:#f1e4d8}
+.hf{margin-bottom:clamp(20px,4vw,48px)}
+.hf .btn{width:auto;min-width:220px}
+.hf small{display:block;margin-top:10px;color:#e3d2c3;font-size:15px}
+.sc{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sc div{display:grid}
+.sc b{font:900 clamp(48px,8vw,80px)/.9 Nunito,sans-serif;color:var(--gold)}
+.sc b.dim{color:#e3d2c3;font-size:clamp(32px,5vw,48px)}
+.sc span{font-weight:800;font-size:16px;color:#f1e4d8}
+.sc .ar{font:900 34px/1 Nunito,sans-serif;color:#e3d2c3;padding-bottom:28px}
 .art{width:100%;height:auto;max-height:300px}
-.fl{animation:fall 7s linear infinite}
-.fl:nth-child(2n){animation-duration:9s;animation-delay:-3s}.fl:nth-child(3n){animation-duration:11s;animation-delay:-6s}
-@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(260px)}}
-@media (prefers-reduced-motion:reduce){.fl{animation:none}}
-@media(max-width:720px){.hg{grid-template-columns:minmax(0,1fr)}.art{max-height:210px}.cd{margin-bottom:8px}}
+@media(max-width:720px){.hg{grid-template-columns:minmax(0,1fr)}.art{max-height:210px}.hf{margin-bottom:8px}}
 
 /* main */
 .mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(20px,4vw,56px);align-items:start}
@@ -60,12 +62,15 @@ h1{font:700 clamp(44px,7vw,72px)/1 "Grenze Gotisch",Georgia,serif;letter-spacing
 .btn.gold{--c:var(--gold);--cd:var(--goldd);color:#2b1a00}
 .btn.red{--c:var(--red);--cd:var(--redd)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:0 0 0 2px var(--tileb) inset}
-.cal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:10px}
-.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:var(--line);font-weight:900;font-size:14px;color:var(--mute)}
-.cal .on{background:var(--gold);color:#2b1a00}
-.cal .td{box-shadow:0 0 0 3px var(--red) inset;color:var(--ink)}
-.cal .x24{background:var(--red);color:#fff}
-.cal .x24.on{background:var(--gold);color:#2b1a00}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.days span{display:grid;place-items:center;border-radius:10px;background:var(--line);font-weight:900;font-size:15px;color:var(--mute);padding:4px 0;line-height:1.15}
+.days span small{font-size:13px;font-weight:700}
+.days .on{background:var(--gold);color:#2b1a00}
+.days .td{box-shadow:0 0 0 3px var(--red) inset;color:var(--ink)}
+.days .on.td{color:#2b1a00}
+.ur{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin-top:8px;font-size:15px}
+.ur .bar{margin:0;height:12px}
+.ur b{text-align:right;font-weight:900}
 
 h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
 .path{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px 0 8px}
@@ -77,7 +82,7 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
 .disc{position:absolute;inset:12px;border-radius:50%;background:var(--nc);box-shadow:0 6px 0 var(--nd);display:grid;place-items:center;transition:transform .05s}
 .nb:active .disc{transform:translateY(4px);box-shadow:0 2px 0 var(--nd)}
 .disc svg{width:40px;height:40px;fill:#fff}
-.nl{text-align:center;margin-top:10px;max-width:220px}
+.nl{text-align:center;margin-top:10px;max-width:230px}
 .nl b{display:block;font-weight:900;font-size:17px;line-height:1.2}
 .nl span{font-size:14px;color:var(--mute)}
 .crown{position:absolute;right:-2px;top:-2px;background:var(--gold);color:#2b1a00;border-radius:99px;font-weight:900;font-size:13px;padding:2px 8px;box-shadow:0 2px 0 var(--goldd)}
@@ -125,7 +130,9 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
 .lw{max-width:640px;margin:0 auto}
 .lw h2{font-size:clamp(22px,3vw,28px);margin:6px 0 18px}
 .tag{display:inline-block;font-size:13px;font-weight:900;color:var(--red);background:var(--badb);border-radius:8px;padding:2px 8px;margin-bottom:6px}
+.tag.pre{color:var(--pine);background:var(--okb)}
 :root[data-theme=dark] .tag{color:var(--badi)}
+:root[data-theme=dark] .tag.pre{color:var(--oki)}
 .pr{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
 .q{font-size:clamp(22px,3.2vw,28px);font-weight:800;margin:0;line-height:1.3}
 .sub{width:100%;color:var(--mute);margin:0;font-size:16px}
@@ -155,14 +162,16 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
 .mt.no{border-color:var(--badi);background:var(--badb)}
 .lf{border-top:2px solid var(--line);padding:16px max(16px,4vw) max(16px,env(safe-area-inset-bottom))}
 .lf.ok{background:var(--okb);border-color:transparent}.lf.bad{background:var(--badb);border-color:transparent}
-.fw{max-width:760px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.fw{max-width:760px;margin:0 auto;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
 .fbt{flex:1 1 260px;min-height:0}
 .fbt b{display:block;font-size:20px;font-weight:900}
 .lf.ok .fbt{color:var(--oki)}.lf.bad .fbt{color:var(--badi)}
 .fbt p{margin:2px 0 0;font-size:16px}
 .fbt .why{font-size:15px;opacity:.9}
-.fw .btn{width:auto;min-width:180px;flex:0 1 auto;margin-left:auto}
-.lf.ok .btn{--c:#22a05a;--cd:#17703f}.lf.bad .btn{--c:var(--red);--cd:var(--redd)}
+.fw .btn{width:auto;min-width:170px;flex:0 1 auto}
+#go{margin-left:auto}
+#skip[hidden]{display:none}
+.lf.ok #go{--c:#22a05a;--cd:#17703f}.lf.bad #go{--c:var(--red);--cd:var(--redd)}
 .fbt .spk{width:36px;height:36px;vertical-align:middle;color:inherit}
 .res{text-align:center;padding-top:4vh}
 .res svg.st{width:120px;height:120px;margin:0 auto 12px}
@@ -171,67 +180,68 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
 .rs div{border-radius:16px;border:2px solid var(--tileb);padding:12px 6px}
 .rs b{display:block;font-size:28px;font-weight:900}
 .rs span{font-size:14px;color:var(--mute)}
+.res .pu{text-align:left;background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.res .pu h3{font-size:18px;font-weight:900;margin-bottom:4px}
+.rec{font-size:17px;margin:12px 0 0}
+.rec b{color:var(--red)}
+:root[data-theme=dark] .rec b{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rec b{color:var(--gold)}}
 </style>
 </head>
 <body>
 <header class="band hero">
   <div class="in">
     <div class="top">
-      <span class="chip" title="Tage in Folge"><svg viewBox="0 0 24 24"><path fill="#f0b429" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/><path fill="#fff3c4" d="M12 13c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z"/></svg><span id="cS">0 Tage Serie</span></span>
-      <span class="chip" title="XP heute"><svg viewBox="0 0 24 24"><path fill="#f0b429" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span id="cX">0 XP heute</span></span>
-      <span class="chip" title="Sicher gelernt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f0b429"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#5c0d11" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="cM">0 sicher</span></span>
+      <span class="chip" title="Tage in Folge"><svg viewBox="0 0 24 24"><path fill="#e8b923" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/><path fill="#fff3c4" d="M12 13c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z"/></svg><span id="cS">0 Tage Serie</span></span>
+      <span class="chip" title="XP heute"><svg viewBox="0 0 24 24"><path fill="#e8b923" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span id="cX">0 XP heute</span></span>
+      <span class="chip" title="Sicher gelernt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b923"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#3d2618" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="cM">0 sicher</span></span>
       <claude-share></claude-share>
     </div>
     <div class="hg">
       <div>
-        <h1>Weihnachtsdeutsch</h1>
-        <p class="lead">Christmas German for A1 learners. Short lessons, a little every day, from the Weihnachtsmarkt to Heiligabend.</p>
-        <div class="cd"><b id="cdN">6</b><span id="cdT">Tage bis<br>Heiligabend</span></div>
+        <h1>Restaurantdeutsch</h1>
+        <p class="lead">Restaurant German for A1 learners. Take the pretest, then practise a little every day: getting a table, the menu, ordering, drinks and paying.</p>
+        <div class="hf" id="hf"></div>
       </div>
-      <svg class="art" viewBox="0 0 480 270" role="img" aria-label="Ein Glühweinstand auf dem Weihnachtsmarkt mit Tannenbaum und Tasse im Schnee">
+      <svg class="art" viewBox="0 0 480 270" role="img" aria-label="Ein Tisch im Gasthaus mit kariertem Tischtuch, Schnitzel mit Zitrone und Kartoffeln, einem Bier und einer Speisekarte">
         <defs>
-          <linearGradient id="gw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8e5833"/><stop offset="1" stop-color="#673a1f"/></linearGradient>
-          <linearGradient id="gs" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3e3e1"/></linearGradient>
-          <radialGradient id="gg" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#7a3b12"/></radialGradient>
+          <pattern id="chk" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#fff"/><rect width="14" height="28" fill="#c8312b" opacity=".55"/><rect width="28" height="14" fill="#c8312b" opacity=".55"/></pattern>
+          <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="250" cy="50" r="230"><stop offset="0" stop-color="#ffd977" stop-opacity=".55"/><stop offset="1" stop-color="#ffd977" stop-opacity="0"/></radialGradient>
+          <linearGradient id="beer" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6c33a"/><stop offset="1" stop-color="#d48a12"/></linearGradient>
+          <linearGradient id="sch" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e9b257"/><stop offset="1" stop-color="#b9741f"/></linearGradient>
         </defs>
-        <g fill="#000" opacity=".16">
-          <path d="M0 206 34 176 68 206ZM52 210 100 168 148 210ZM330 212 372 174 414 212ZM404 206 442 172 480 206Z"/>
-          <rect x="6" y="204" width="56" height="50"/><rect x="60" y="208" width="84" height="50"/><rect x="338" y="210" width="70" height="50"/><rect x="408" y="204" width="68" height="50"/>
+        <rect x="0" y="112" width="480" height="70" fill="#000" opacity=".18"/>
+        <path d="M0 118h480" stroke="#000" stroke-opacity=".25" stroke-width="4"/>
+        <rect width="480" height="270" fill="url(#glow)"/>
+        <path d="M250 0v30" stroke="#1a0f08" stroke-width="3"/>
+        <path d="M214 58q36-34 72 0z" fill="#2f6b4f"/>
+        <path d="M250 32q22 8 36 26h-36z" fill="#1d4a35"/>
+        <ellipse cx="250" cy="60" rx="12" ry="5" fill="#fff4c7"/>
+        <g transform="translate(64 64)">
+          <path d="M0 116 22 0h70l22 116z" fill="#fff"/>
+          <path d="M57 0h35l22 116H57z" fill="#efe7e1"/>
+          <text x="57" y="34" text-anchor="middle" font-family="Grenze Gotisch, Georgia, serif" font-size="17" font-weight="700" fill="#3d2618">Speisekarte</text>
+          <path d="M28 50h58M26 64h62M24 78h66M22 92h70" stroke="#c9b9ad" stroke-width="3" stroke-linecap="round"/>
         </g>
-        <g transform="translate(64 34)">
-          <path d="M50 8 8 76h20L-4 126h32L-10 182h120L72 126h32L72 76h20Z" fill="#1f6b45"/>
-          <path d="M50 8v174h60L72 126h32L72 76h20Z" fill="#164f33"/>
-          <path d="M28 76c14 8 34 8 50 0M22 126c22 10 52 10 74 0" stroke="#f0b429" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <rect x="42" y="182" width="16" height="22" fill="#5a341c"/>
-          <path d="M50-8l4.4 9 9.8 1.2-7.2 6.8 1.9 9.7L50 14l-8.7 4.7 1.9-9.7-7.2-6.8 9.8-1.2z" fill="#f0b429"/>
-          <circle cx="36" cy="100" r="6" fill="#e43b3b"/><circle cx="70" cy="60" r="5" fill="#fff"/><circle cx="66" cy="150" r="7" fill="#f0b429"/><circle cx="22" cy="160" r="6" fill="#fff"/><circle cx="90" cy="168" r="6" fill="#e43b3b"/><circle cx="58" cy="104" r="5" fill="#fff"/>
-        </g>
-        <g>
-          <path d="M196 96 312 46 428 96Z" fill="#4a2414"/>
-          <rect x="208" y="96" width="208" height="124" fill="url(#gw)"/>
-          <path d="M232 96v124M256 96v124M368 96v124M392 96v124" stroke="#5a321b" stroke-width="2"/>
-          <rect x="226" y="118" width="172" height="58" rx="3" fill="url(#gg)"/>
-          <rect x="216" y="174" width="192" height="13" rx="3" fill="#a3754b"/>
-          <path d="M190 98 312 44 434 98" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M206 92c4 10 8 10 10 0M248 74c4 12 8 12 10 0M370 74c4 12 8 12 10 0M410 92c4 10 8 10 10 0" fill="#fff"/>
-          <rect x="262" y="72" width="100" height="30" rx="6" fill="#fff"/>
-          <text x="312" y="94" text-anchor="middle" font-family="Grenze Gotisch, Georgia, serif" font-size="22" font-weight="700" fill="#a3161c">Glühwein</text>
-          <path d="M210 110Q262 130 312 110T414 110" stroke="#2a140a" stroke-width="1.5" fill="none"/>
-          <g fill="#ffd36b"><circle cx="226" cy="116" r="4"/><circle cx="246" cy="121" r="4"/><circle cx="268" cy="121" r="4"/><circle cx="290" cy="116" r="4"/><circle cx="334" cy="116" r="4"/><circle cx="356" cy="121" r="4"/><circle cx="378" cy="121" r="4"/><circle cx="398" cy="116" r="4"/></g>
-          <g fill="#c4242a"><rect x="244" y="160" width="16" height="15" rx="3"/><rect x="268" y="160" width="16" height="15" rx="3"/><rect x="342" y="160" width="16" height="15" rx="3"/></g>
-          <path d="M300 160h22l-3 15h-16z" fill="#6d3a1d"/>
-        </g>
-        <path d="M0 236Q120 220 240 232T480 226V270H0Z" fill="url(#gs)"/>
-        <g transform="translate(400 196)">
-          <ellipse cx="22" cy="50" rx="30" ry="6" fill="#000" opacity=".15"/>
-          <path d="M44 16h8a10 10 0 0 1 0 20h-8" stroke="#c4242a" stroke-width="7" fill="none"/>
-          <path d="M0 6h46v32a12 12 0 0 1-12 12H12A12 12 0 0 1 0 38Z" fill="#c4242a"/>
-          <path d="M26 6v44H34a12 12 0 0 0 12-12V6Z" fill="#9c1a1f"/>
-          <path d="M23 34l-8-8a4.5 4.5 0 0 1 8-4 4.5 4.5 0 0 1 8 4z" fill="#fff"/>
-          <path d="M12-4c-4 6 4 8 0 14M24-8c-4 7 4 9 0 16M36-4c-4 6 4 8 0 14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
-        </g>
-        <g fill="#fff" opacity=".85">
-          <circle class="fl" cx="30" cy="10" r="3"/><circle class="fl" cx="190" cy="0" r="2.5"/><circle class="fl" cx="250" cy="-10" r="3"/><circle class="fl" cx="460" cy="20" r="2.5"/><circle class="fl" cx="140" cy="-20" r="2"/><circle class="fl" cx="380" cy="-6" r="3"/><circle class="fl" cx="320" cy="10" r="2"/>
+        <path d="M0 176Q240 160 480 176V270H0Z" fill="url(#chk)"/>
+        <path d="M0 176Q240 160 480 176" stroke="#000" stroke-opacity=".12" stroke-width="6" fill="none"/>
+        <ellipse cx="240" cy="214" rx="108" ry="34" fill="#000" opacity=".18"/>
+        <ellipse cx="240" cy="206" rx="104" ry="32" fill="#fff"/>
+        <ellipse cx="240" cy="206" rx="80" ry="22" fill="#f1ebe6"/>
+        <path d="M176 206c4-20 40-30 76-26 30 3 42 14 36 26-6 12-40 18-70 16-30-2-44-6-42-16z" fill="url(#sch)"/>
+        <g fill="#8f5214" opacity=".55"><circle cx="200" cy="200" r="2"/><circle cx="222" cy="192" r="2.4"/><circle cx="246" cy="198" r="2"/><circle cx="262" cy="190" r="2.2"/><circle cx="270" cy="208" r="2"/><circle cx="214" cy="212" r="2.2"/><circle cx="238" cy="214" r="1.8"/></g>
+        <path d="M262 214l26-12a14 14 0 0 1-10 22z" fill="#f7d93a"/>
+        <path d="M266 214l20-9" stroke="#fff6b0" stroke-width="2"/>
+        <g fill="#f2cf5b"><ellipse cx="296" cy="206" rx="11" ry="8"/><ellipse cx="306" cy="196" rx="10" ry="7"/></g>
+        <g fill="#3f8a3a"><circle cx="296" cy="202" r="2"/><circle cx="304" cy="193" r="2"/><circle cx="300" cy="198" r="1.6"/></g>
+        <g fill="#b9b2ac"><rect x="118" y="186" width="6" height="56" rx="3"/><path d="M114 178h14v18h-14zM114 170v10M119 170v10M124 170v10M128 170v10" stroke="#b9b2ac" stroke-width="2.5"/><path d="M358 172c10 4 12 22 6 34v34h-6z"/></g>
+        <g transform="translate(386 92)">
+          <ellipse cx="30" cy="132" rx="34" ry="8" fill="#000" opacity=".2"/>
+          <path d="M6 22h48l-4 106a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z" fill="url(#beer)"/>
+          <path d="M34 22h20l-4 106a6 6 0 0 1-6 6H34z" fill="#c07a0c" opacity=".35"/>
+          <path d="M14 40v80" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+          <path d="M2 24c-4-12 8-22 18-16 4-10 22-10 26 0 10-4 20 6 14 16z" fill="#fffaf0"/>
+          <g fill="#fff" opacity=".7"><circle cx="24" cy="70" r="2"/><circle cx="36" cy="96" r="1.6"/><circle cx="30" cy="54" r="1.4"/></g>
         </g>
       </svg>
     </div>
@@ -241,11 +251,12 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
 <main class="band">
   <div class="in mg">
     <section aria-labelledby="hp">
-      <h2 id="hp">Dein Weg bis Weihnachten</h2>
+      <h2 id="hp">Deine Lektionen</h2>
       <p class="muted">Tap a circle to start a lesson. The gold ring shows how many words you know well.</p>
       <div class="path" id="path"></div>
     </section>
     <aside class="side">
+      <div class="card" id="preC"></div>
       <div class="card">
         <h3>Tagesziel</h3>
         <p class="muted" id="gT">0 of 30 XP today</p>
@@ -257,14 +268,14 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
         <p style="margin:12px 0 0"><button class="btn gold" id="rB">Wiederholen</button></p>
       </div>
       <div class="card">
-        <h3>Weihnachtstest</h3>
-        <p class="muted" id="tT">14 questions from every unit. How ready are you for Christmas?</p>
+        <h3>Abschlusstest</h3>
+        <p class="muted" id="tT">14 questions from every unit. Compare your score with the pretest.</p>
         <p style="margin:12px 0 0"><button class="btn red" id="tB">Test starten</button></p>
       </div>
       <div class="card">
-        <h3>Adventskalender</h3>
-        <p class="muted">A gold door for every day you practise in December.</p>
-        <div class="cal" id="cal"></div>
+        <h3>Deine letzten 14 Tage</h3>
+        <p class="muted">A gold day for every day you practise.</p>
+        <div class="days" id="days"></div>
       </div>
     </aside>
   </div>
@@ -287,7 +298,7 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
   </div>
   <div class="lb" id="lb"></div>
   <footer class="lf" id="lf">
-    <div class="fw"><div class="fbt" id="fbt" aria-live="polite"></div><button class="btn" id="go" disabled>Prüfen</button></div>
+    <div class="fw"><div class="fbt" id="fbt" aria-live="polite"></div><button class="btn ghost" id="skip" hidden>Weiß ich nicht</button><button class="btn" id="go" disabled>Prüfen</button></div>
   </footer>
 </section>
 
@@ -301,132 +312,140 @@ const S=(de,en,tip)=>({k:'s',de,en,tip});
 const G=(q,a,o,en,why)=>({k:'g',q,a,o,en,why,de:q.replace('___',a)});
 
 const UNITS=[
-{id:'markt',de:'Auf dem Weihnachtsmarkt',en:'At the Christmas market',ic:'stall',items:[
- N('der','Weihnachtsmarkt','Christmas market','Weihnachtsmärkte'),
- N('der','Glühwein','mulled wine',null,'Hot, spiced red wine, the classic market drink.'),
- N('der','Kinderpunsch','kids’ punch (no alcohol)',null,'Warm fruit punch without alcohol.'),
- N('die','Bratwurst','grilled sausage','Bratwürste'),
- N('der','Lebkuchen','gingerbread','Lebkuchen'),
- N('die','Tasse','mug','Tassen'),
- N('das','Pfand','deposit',null,'You pay a deposit for the mug and get it back when you return the mug.'),
- N('der','Stand','stall','Stände'),
- P('gebrannte Mandeln','roasted sugared almonds'),
- P('kalt','cold'),P('heiß','hot'),P('lecker','tasty'),
- S('Der Glühwein ist heiß.','The mulled wine is hot.'),
- S('Es ist sehr kalt heute.','It is very cold today.'),
- S('Der Lebkuchen ist lecker.','The gingerbread is tasty.'),
- S('Der Weihnachtsmarkt ist schön.','The Christmas market is beautiful.')]},
-{id:'baum',de:'Der Baum und die Deko',en:'The tree and decorations',ic:'tree',items:[
- N('der','Weihnachtsbaum','Christmas tree','Weihnachtsbäume'),
- N('der','Tannenbaum','fir tree','Tannenbäume','Like the song “O Tannenbaum”.'),
- N('die','Kerze','candle','Kerzen'),
- N('der','Stern','star','Sterne'),
- N('die','Kugel','bauble (Christmas ball)','Kugeln'),
- N('der','Adventskranz','Advent wreath','Adventskränze','A wreath with four candles. You light one more each Sunday in Advent.'),
- N('die','Lichterkette','fairy lights','Lichterketten'),
- N('das','Geschenk','present','Geschenke'),
- N('der','Schnee','snow'),
- P('schmücken','to decorate'),
- P('Es schneit!','It is snowing!'),
- S('Wir schmücken den Baum.','We decorate the tree.'),
- S('Die Kerzen brennen.','The candles are burning.'),
- S('Das Geschenk ist für dich.','The present is for you.')]},
-{id:'essen',de:'Essen und Backen',en:'Food and baking',ic:'cookie',items:[
- N('das','Plätzchen','Christmas cookie','Plätzchen','Same word in the plural: ein Plätzchen, zwei Plätzchen.'),
- N('der','Stollen','stollen (Christmas fruit bread)','Stollen'),
- N('die','Gans','goose','Gänse','Roast goose is a classic on Christmas Day.'),
- N('der','Kartoffelsalat','potato salad',null,'Many families eat potato salad with sausages on Christmas Eve.'),
- N('das','Würstchen','little sausage','Würstchen'),
- N('der','Zimt','cinnamon'),
- N('der','Zucker','sugar'),
- N('der','Ofen','oven','Öfen'),
- P('backen','to bake'),P('süß','sweet'),
- S('Wir backen Plätzchen.','We bake Christmas cookies.'),
- S('Die Gans ist im Ofen.','The goose is in the oven.'),
- S('Die Plätzchen sind süß.','The cookies are sweet.'),
- S('Am Heiligabend gibt es Kartoffelsalat mit Würstchen.','On Christmas Eve there is potato salad with sausages.')]},
-{id:'fest',de:'Feiertage und Familie',en:'Holidays and family',ic:'candle',items:[
- N('der','Heiligabend','Christmas Eve (24th)',null,'In Germany, presents are opened on the evening of the 24th.'),
- P('der erste Weihnachtstag','Christmas Day (25th)'),
- P('der zweite Weihnachtstag','the second Christmas holiday (26th)'),
- N('der','Advent','Advent',null,'The four weeks before Christmas.'),
- N('der','Nikolaus','St. Nicholas',null,'He comes on 6 December and fills children’s boots with sweets.'),
- N('das','Christkind','the Christ Child',null,'In many regions the Christkind, not Santa, brings the presents.'),
- N('der','Weihnachtsmann','Santa Claus','Weihnachtsmänner'),
- N('die','Familie','family','Familien'),
- N('die','Kirche','church','Kirchen'),
- N('das','Weihnachtslied','Christmas carol','Weihnachtslieder'),
- P('feiern','to celebrate'),P('singen','to sing'),
- S('Wir feiern mit der Familie.','We celebrate with the family.'),
- S('Das Christkind bringt die Geschenke.','The Christ Child brings the presents.'),
- S('Wir singen Weihnachtslieder.','We sing Christmas carols.'),
- S('Am Heiligabend gehen wir in die Kirche.','On Christmas Eve we go to church.','The verb comes second: Am Heiligabend gehen wir …')]},
-{id:'gruss',de:'Wünsche und Grüße',en:'Wishes and greetings',ic:'card',items:[
- P('Frohe Weihnachten!','Merry Christmas!','You can also say: Fröhliche Weihnachten!',['Fröhliche Weihnachten!']),
- P('Schöne Feiertage!','Have nice holidays!'),
- P('Ein frohes Fest!','Have a happy celebration!'),
- P('Einen guten Rutsch!','Have a good New Year! (before 1 Jan)','Literally “a good slide” into the new year.'),
- P('Frohes neues Jahr!','Happy New Year! (after 1 Jan)'),
- P('Danke, gleichfalls!','Thanks, you too!','The perfect answer when someone says Frohe Weihnachten to you.'),
- P('Vielen Dank für das Geschenk!','Thank you very much for the present!'),
- P('Das ist aber schön!','Oh, that is lovely!'),
- P('Ich wünsche dir frohe Weihnachten.','I wish you a merry Christmas.','dir = you (friends and family). Polite form: Ihnen.'),
- P('Prost!','Cheers!'),
- P('Alles Gute!','All the best!'),
- S('Wir sehen uns nach Weihnachten.','See you after Christmas.')]},
-{id:'stand',de:'Am Glühweinstand',en:'Ordering at the stall',ic:'mug',items:[
- P('Einen Glühwein, bitte.','A mulled wine, please.'),
- P('Zwei Kinderpunsch, bitte.','Two kids’ punches, please.'),
- P('Mit Schuss, bitte.','With a shot of rum, please.','Mit Schuss = with an extra shot of rum or amaretto.'),
- P('Was kostet das?','How much is that?'),
- P('Das macht acht Euro.','That comes to eight euros.'),
- P('Mit Pfand?','Including the deposit?'),
- P('Ich bringe die Tasse zurück.','I am bringing the mug back.'),
- P('Ich möchte eine Bratwurst.','I would like a grilled sausage.'),
- P('Mit Senf, bitte.','With mustard, please.'),
- P('Kann ich mit Karte zahlen?','Can I pay by card?'),
- P('Nur Bargeld.','Cash only.','Many market stalls only take cash.'),
- P('Stimmt so.','Keep the change.','Say this when you pay and want to leave a small tip.'),
- P('Ich möchte die Tasse behalten.','I would like to keep the mug.','Then you do not get the Pfand back. Many people collect the mugs!')]},
-{id:'gram',de:'Grammatik',en:'Articles, accusative, plurals, verbs',ic:'book',items:[
- G('Ich möchte ___ Glühwein.','einen',['einen','eine','ein'],'I would like a mulled wine.','der Glühwein → accusative: einen'),
- G('Ich möchte ___ Bratwurst.','eine',['einen','eine','ein'],'I would like a sausage.','die Bratwurst → eine (no change)'),
- G('Ich kaufe ___ Lebkuchenherz.','ein',['einen','eine','ein'],'I am buying a gingerbread heart.','das Lebkuchenherz → ein (no change)'),
- G('Wir kaufen ___ Weihnachtsbaum.','einen',['einen','eine','ein'],'We are buying a Christmas tree.','der Weihnachtsbaum → accusative: einen'),
- G('Ich schenke dir ___ Buch.','ein',['einen','eine','ein'],'I am giving you a book.','das Buch → ein (no change)'),
- G('Wir schmücken ___ Baum.','den',['der','den','das'],'We decorate the tree.','der Baum → accusative: den'),
- G('Siehst du ___ Stern?','den',['der','den','die'],'Do you see the star?','der Stern → accusative: den'),
- G('Eine Kerze, zwei ___.','Kerzen',['Kerze','Kerzen','Kerzes'],'One candle, two candles.','die Kerze → die Kerzen (+n)'),
- G('Ein Geschenk, viele ___.','Geschenke',['Geschenk','Geschenke','Geschenks'],'One present, many presents.','das Geschenk → die Geschenke (+e)'),
- G('Ein Stern, drei ___.','Sterne',['Stern','Sterne','Sterns'],'One star, three stars.','der Stern → die Sterne (+e)'),
- G('Wir ___ Plätzchen.','backen',['backen','backt','backe'],'We bake cookies.','wir → -en: wir backen'),
- G('Ich ___ Weihnachten in Deutschland.','feiere',['feiere','feiert','feiern'],'I am celebrating Christmas in Germany.','ich → -e: ich feiere'),
- G('Das Christkind ___ die Geschenke.','bringt',['bringt','bringe','bringen'],'The Christ Child brings the presents.','er / sie / es → -t: es bringt'),
- G('Heute ___ wir Glühwein.','trinken',['trinken','trinkt','trinke'],'Today we drink mulled wine.','The verb is always in position 2: Heute trinken wir …'),
- S('Ich möchte einen Glühwein und eine Bratwurst.','I would like a mulled wine and a sausage.'),
- S('Heute trinken wir Glühwein.','Today we drink mulled wine.','The verb is always in position 2.')]}
+{id:'an',de:'Ankommen',en:'Arriving and getting a table',ic:'door',items:[
+ P('Guten Abend!','Good evening!'),
+ P('Haben Sie einen Tisch frei?','Do you have a free table?'),
+ P('Einen Tisch für zwei, bitte.','A table for two, please.'),
+ P('Ich habe reserviert.','I have a reservation.'),
+ P('Auf welchen Namen?','Under which name?'),
+ P('Ist hier noch frei?','Is this seat free?','In busy restaurants and beer gardens people often share tables. Ask first!'),
+ P('Leider nicht.','Unfortunately not.'),
+ N('der','Tisch','table','Tische'),
+ N('der','Platz','seat','Plätze'),
+ N('die','Reservierung','reservation','Reservierungen'),
+ N('der','Kellner','waiter','Kellner'),
+ N('die','Kellnerin','waitress','Kellnerinnen'),
+ S('Wir sind zu zweit.','There are two of us.'),
+ S('Bitte nehmen Sie Platz.','Please take a seat.'),
+ S('Der Tisch am Fenster ist frei.','The table by the window is free.')]},
+{id:'karte',de:'Die Speisekarte',en:'The menu',ic:'menu',items:[
+ N('die','Speisekarte','menu','Speisekarten'),
+ N('die','Vorspeise','starter','Vorspeisen'),
+ N('das','Hauptgericht','main course','Hauptgerichte'),
+ N('der','Nachtisch','dessert','Nachtische','You can also say: das Dessert.'),
+ N('die','Suppe','soup','Suppen'),
+ N('der','Salat','salad','Salate'),
+ N('die','Beilage','side dish','Beilagen'),
+ N('das','Getränk','drink','Getränke'),
+ N('das','Tagesgericht','dish of the day','Tagesgerichte'),
+ P('vegetarisch','vegetarian'),
+ P('Die Speisekarte, bitte.','The menu, please.'),
+ P('Was empfehlen Sie?','What do you recommend?'),
+ P('Was ist das?','What is that?'),
+ S('Ich nehme die Suppe als Vorspeise.','I’ll have the soup as a starter.'),
+ S('Haben Sie etwas Vegetarisches?','Do you have something vegetarian?')]},
+{id:'essen',de:'Essen',en:'Food',ic:'plate',items:[
+ N('das','Schnitzel','schnitzel (breaded cutlet)','Schnitzel'),
+ N('das','Fleisch','meat'),
+ N('der','Fisch','fish','Fische'),
+ N('das','Hähnchen','chicken','Hähnchen'),
+ N('das','Gemüse','vegetables'),
+ N('die','Kartoffel','potato','Kartoffeln'),
+ N('der','Reis','rice'),
+ N('das','Brot','bread','Brote'),
+ N('die','Soße','sauce','Soßen'),
+ N('der','Käse','cheese'),
+ P('die Pommes','fries','Plural only: die Pommes.'),
+ P('die Nudeln','pasta'),
+ P('scharf','spicy'),
+ S('Das Schnitzel ist sehr gut.','The schnitzel is very good.'),
+ S('Ich esse kein Fleisch.','I don’t eat meat.'),
+ S('Der Fisch kommt mit Kartoffeln.','The fish comes with potatoes.')]},
+{id:'trinken',de:'Getränke',en:'Drinks',ic:'glass',items:[
+ N('das','Wasser','water'),
+ N('das','Bier','beer','Biere'),
+ N('der','Wein','wine','Weine'),
+ N('der','Saft','juice','Säfte'),
+ N('die','Apfelschorle','apple juice with sparkling water','Apfelschorlen','Very popular in Germany.'),
+ N('der','Kaffee','coffee'),
+ N('der','Tee','tea'),
+ N('das','Glas','glass','Gläser'),
+ N('die','Flasche','bottle','Flaschen'),
+ P('mit Kohlensäure','sparkling (with bubbles)','Ask for water mit or ohne Kohlensäure. Tap water is not always free.'),
+ P('ohne Kohlensäure','still (no bubbles)'),
+ P('Ein Glas Rotwein, bitte.','A glass of red wine, please.'),
+ P('Noch ein Bier, bitte.','Another beer, please.'),
+ P('Zum Wohl!','Cheers! (polite)','Also: Prost! Look people in the eye when you clink glasses.'),
+ S('Ich trinke eine Apfelschorle.','I am drinking an apple spritzer.'),
+ S('Eine Flasche Wasser für den Tisch, bitte.','A bottle of water for the table, please.')]},
+{id:'bestellen',de:'Bestellen',en:'Ordering',ic:'chat',items:[
+ P('Haben Sie schon gewählt?','Have you already chosen?'),
+ P('Noch nicht.','Not yet.'),
+ P('Ich möchte bestellen.','I would like to order.'),
+ P('Ich hätte gern das Schnitzel.','I would like the schnitzel.','“Ich hätte gern …” is a very polite way to order.'),
+ P('Ich nehme den Fisch.','I’ll have the fish.'),
+ P('Für mich die Suppe, bitte.','The soup for me, please.'),
+ P('Was möchten Sie trinken?','What would you like to drink?'),
+ P('Ohne Zwiebeln, bitte.','Without onions, please.'),
+ P('Ist das scharf?','Is that spicy?'),
+ P('Ich bin allergisch gegen Nüsse.','I am allergic to nuts.'),
+ P('Sonst noch etwas?','Anything else?'),
+ P('Nein, danke. Das ist alles.','No, thank you. That is all.'),
+ P('Guten Appetit!','Enjoy your meal!','The answer is: Danke, gleichfalls!'),
+ P('Danke, gleichfalls!','Thanks, you too!')]},
+{id:'zahlen',de:'Beim Essen und Bezahlen',en:'During the meal and paying',ic:'pay',items:[
+ P('Entschuldigung!','Excuse me!','Say this to get the waiter’s attention. Never snap your fingers.'),
+ P('Schmeckt es Ihnen?','Do you like the food?'),
+ P('Ja, sehr lecker!','Yes, very tasty!'),
+ P('Das Essen ist kalt.','The food is cold.'),
+ P('Die Rechnung, bitte.','The bill, please.','Also very common: Zahlen, bitte!',['Zahlen, bitte.']),
+ P('Zusammen oder getrennt?','Together or separately?','In Germany it is normal to pay separately (getrennt).'),
+ P('Getrennt, bitte.','Separately, please.'),
+ P('Zusammen, bitte.','Together, please.'),
+ P('Das macht 34 Euro.','That comes to 34 euros.'),
+ P('Kann ich mit Karte zahlen?','Can I pay by card?','Some restaurants only take cash (nur Bargeld).'),
+ P('Stimmt so.','Keep the change.'),
+ N('die','Rechnung','bill','Rechnungen'),
+ N('das','Trinkgeld','tip',null,'People usually round up or add about 5 to 10%. You tell the waiter the total when you pay.'),
+ S('Wir zahlen getrennt.','We are paying separately.'),
+ S('Machen Sie 40, bitte.','Make it 40, please.','This is how you tip: say the total you want to pay.')]},
+{id:'gram',de:'Grammatik',en:'Accusative, kein, möchten, nehmen',ic:'book',items:[
+ G('Ich nehme ___ Salat.','den',['der','den','das'],'I’ll have the salad.','der Salat → accusative: den'),
+ G('Ich möchte ___ Suppe.','eine',['einen','eine','ein'],'I would like a soup.','die Suppe → eine (no change)'),
+ G('Ich hätte gern ___ Wasser.','ein',['einen','eine','ein'],'I would like a water.','das Wasser → ein (no change)'),
+ G('Wir möchten ___ Tisch für zwei.','einen',['einen','eine','ein'],'We would like a table for two.','der Tisch → accusative: einen'),
+ G('Ich esse ___ Fleisch.','kein',['kein','keine','keinen'],'I don’t eat meat.','das Fleisch → kein'),
+ G('Ich trinke ___ Alkohol.','keinen',['kein','keine','keinen'],'I don’t drink alcohol.','der Alkohol → accusative: keinen'),
+ G('Ich möchte ___ Soße, danke.','keine',['kein','keine','keinen'],'I don’t want any sauce, thanks.','die Soße → keine'),
+ G('Was ___ du trinken?','möchtest',['möchte','möchtest','möchten'],'What would you like to drink?','du → möchtest'),
+ G('Was möchten ___ trinken?','Sie',['Sie','du','ihr'],'What would you like to drink? (polite)','Sie with a capital S is the polite “you”. Use it with waiters and strangers.'),
+ G('Ich ___ das Schnitzel.','nehme',['nehme','nimmt','nehmen'],'I’ll have the schnitzel.','ich nehme, du nimmst, er nimmt'),
+ G('Er ___ den Fisch.','nimmt',['nehmt','nimmt','nehme'],'He is having the fish.','nehmen changes its vowel: er nimmt'),
+ G('Heute ___ ich Fisch.','esse',['esse','isst','essen'],'Today I am eating fish.','The verb is always in position 2: Heute esse ich …'),
+ G('Wir ___ getrennt.','zahlen',['zahlen','zahlt','zahle'],'We are paying separately.','wir → -en: wir zahlen'),
+ S('Ich hätte gern einen Kaffee und ein Stück Kuchen.','I would like a coffee and a piece of cake.'),
+ S('Zum Nachtisch nehme ich ein Eis.','For dessert I’ll have an ice cream.','The verb is in position 2.')]}
 ];
-const COL=[['#b3191f','#7e1015'],['#1f6b45','#134a2f'],['#d99a12','#9f6f08']];
+const COL=[['#c8312b','#8f1f1a'],['#2f6b4f','#1d4a35'],['#d39b12','#9a6f08']];
 const ICON={
- stall:'<path d="M5 17 20 6l15 11z"/><rect x="8" y="17" width="24" height="16" rx="1"/><rect x="12" y="20" width="16" height="6" fill-opacity=".45" fill="#000"/>',
- tree:'<path d="M20 3 9 18h6L7 28h26l-8-10h6z"/><rect x="17.5" y="28" width="5" height="7"/>',
- cookie:'<path d="M20 4l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L20 27.6l-9.3 4.9 1.8-10.3L5 14.9l10.4-1.5z"/>',
- candle:'<rect x="14" y="16" width="12" height="20" rx="2"/><path d="M20 3c3.5 4 4.5 7 0 10.5-4.5-3.5-3.5-6.5 0-10.5z"/>',
- card:'<rect x="5" y="10" width="30" height="21" rx="3"/><path d="M7 12.5l13 9.5 13-9.5" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2.6"/>',
- mug:'<path d="M8 13h19v14a6 6 0 0 1-6 6h-7a6 6 0 0 1-6-6z"/><path d="M27 16h3a4.5 4.5 0 0 1 0 9h-3" fill="none" stroke="#fff" stroke-width="3"/><path d="M13 3c-2 3 2 4 0 7M20 3c-2 3 2 4 0 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+ door:'<rect x="10" y="4" width="20" height="32" rx="2"/><circle cx="25" cy="21" r="2" fill="#000" fill-opacity=".4"/>',
+ menu:'<rect x="8" y="4" width="24" height="32" rx="3"/><path d="M13 12h14M13 18h14M13 24h9" stroke="#000" stroke-opacity=".35" stroke-width="2.4"/>',
+ plate:'<path d="M11 4v12a4 4 0 0 0 3 3.9V36h3V19.9A4 4 0 0 0 20 16V4h-2v10h-1.5V4h-2v10H13V4z"/><path d="M28 4c-3 2-4 8-4 14h3v18h3V4z"/>',
+ glass:'<path d="M12 4h16l-1 10a7 7 0 0 1-6 6v10h5v3H14v-3h5V20a7 7 0 0 1-6-6z"/>',
+ chat:'<path d="M6 8h28v18H18l-7 6v-6H6z"/>',
+ pay:'<path d="M9 4h22v32l-3.7-2.5L23.7 36 20 33.5 16.3 36l-3.6-2.5L9 36z"/><path d="M14 12h12M14 18h12M14 24h7" stroke="#000" stroke-opacity=".35" stroke-width="2.4"/>',
  book:'<path d="M4 9c6-1.5 11 0 15 3v21c-4-3-9-4.5-15-3z"/><path d="M36 9c-6-1.5-11 0-15 3v21c4-3 9-4.5 15-3z"/>'};
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
 const hash=s=>{let x=5381;for(const c of s)x=((x*33)^c.codePointAt(0))>>>0;return x.toString(36)};
 UNITS.forEach((u,ui)=>{u.c=COL[ui%3];u.items.forEach(it=>{it.u=u.id;it.id=u.id+'_'+hash(it.de)})});
 const ALL=UNITS.flatMap(u=>u.items);
-const BY=Object.fromEntries(ALL.map(i=>[i.id,i]));
 
 const pad=n=>String(n).padStart(2,'0');
 const dk=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
 const today=()=>dk(new Date());
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dk(d)};
-const INT=[0,1,1,2,3,5];
+const INT=[0,1,2,3,5,8];
 const GOAL=30;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -436,8 +455,8 @@ const f1=s=>s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replac
 const f2=s=>s.replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
 
 /* ---------- state ---------- */
-const KEY='weihnachtsdeutsch-v1';
-const blank=()=>({t:0,xp:0,streak:0,last:'',best:0,days:{},it:{},done:{}});
+const KEY='restaurantdeutsch-v1';
+const blank=()=>({t:0,xp:0,streak:0,last:'',best:0,pre:null,days:{},it:{},done:{}});
 const fix=o=>Object.assign(blank(),o||{});
 let st=blank();
 try{const r=localStorage.getItem(KEY);if(r)st=fix(JSON.parse(r))}catch(e){}
@@ -456,6 +475,7 @@ function grade(id,ok){
 const box=id=>st.it[id]?st.it[id].b:0;
 const dueList=()=>ALL.filter(i=>st.it[i.id]&&st.it[i.id].due<=today());
 const streakNow=()=>(st.last===today()||st.last===addDays(-1))?st.streak:0;
+const unitBy=id=>UNITS.find(u=>u.id===id);
 
 /* ---------- speech ---------- */
 let TTS=null;
@@ -463,32 +483,43 @@ function say(text,slow){if(!TTS||!text)return;TTS.speak(text,{language:'de',rate
 const spk=(t,cls='')=>`<button class="spk ${cls}" data-say="${esc(t)}" aria-label="Anhören: ${esc(t)}">${SPK}</button>`;
 
 /* ---------- home ---------- */
+function recUnit(){
+ if(st.pre&&st.pre.u){const u=UNITS.find(x=>!st.done[x.id]&&(st.pre.u[x.id]??0)<100);if(u)return u}
+ return UNITS.find(u=>!st.done[u.id]);
+}
+const unitBars=u=>UNITS.map(x=>{const v=u[x.id]??0;return `<div class="ur"><span>${esc(x.de)}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}%</b></div>`}).join('');
 function renderHome(){
  const t=today(),xpT=st.days[t]||0,mast=ALL.filter(i=>box(i.id)>=3).length,s=streakNow();
  $('#cS').textContent=s+(s===1?' Tag':' Tage')+' Serie';
  $('#cX').textContent=xpT+' XP heute';
  $('#cM').textContent=mast+' von '+ALL.length+' sicher';
+ // hero figure
+ if(!st.pre){
+  $('#hf').innerHTML=`<button class="btn gold" data-go="pre">Vortest starten</button><small>14 questions · about 3 minutes · see what you already know</small>`;
+ }else{
+  $('#hf').innerHTML=`<div class="sc"><div><b class="${st.best?'dim':''}">${st.pre.s}%</b><span>Vortest</span></div><span class="ar" aria-hidden="true">→</span><div>${st.best?`<b>${st.best}%</b><span>Abschlusstest</span>`:`<b class="dim">?</b><span>Abschlusstest</span>`}</div></div>`;
+ }
+ // pretest card
+ if(!st.pre){
+  $('#preC').innerHTML=`<h3>Vortest</h3><p class="muted">Start here. Two questions from each unit show what you already know, and the words you get right skip ahead.</p><p style="margin:12px 0 0"><button class="btn gold" data-go="pre">Vortest starten</button></p>`;
+ }else{
+  const r=recUnit();
+  $('#preC').innerHTML=`<h3>Vortest: ${st.pre.s}%</h3>${unitBars(st.pre.u||{})}${r?`<p class="rec">Next up: <b>${esc(r.de)}</b></p>`:''}<p style="margin:12px 0 0"><button class="btn ghost" data-go="pre">Vortest wiederholen</button></p>`;
+ }
  $('#gT').textContent=xpT>=GOAL?`Geschafft! ${xpT} XP today. Ziel erreicht.`:`${xpT} of ${GOAL} XP today`;
  $('#gB').style.width=Math.min(100,xpT/GOAL*100)+'%';
  const due=dueList().length,seen=Object.keys(st.it).length;
  const rB=$('#rB');
- if(!seen){rB.disabled=true;rB.textContent='Wiederholen';$('#rT').textContent='Finish your first lesson, then words come back here when it is time to practise them again.'}
+ if(!seen){rB.disabled=true;rB.textContent='Wiederholen';$('#rT').textContent='Do the pretest or a lesson first. Then words come back here when it is time to practise them again.'}
  else{rB.disabled=false;rB.textContent=due?`Wiederholen · ${due} fällig`:'Extra üben';$('#rT').textContent=due?`${due} words are due today. A quick review keeps them fresh.`:'Nothing is due. Practise your weakest words anyway.'}
- $('#tT').textContent=st.best?`14 questions from every unit. Your best score: ${st.best}%.`:'14 questions from every unit. How ready are you for Christmas?';
- // countdown
- const now=new Date(),y=now.getMonth()===11&&now.getDate()>26?now.getFullYear()+1:now.getFullYear();
- const mid=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- const days=Math.round((new Date(y,11,24)-mid)/864e5);
- if(days>0){$('#cdN').textContent=days;$('#cdT').innerHTML=(days===1?'Tag':'Tage')+' bis<br>Heiligabend'}
- else if(days===0){$('#cdN').textContent='24.';$('#cdT').innerHTML='Heute ist<br>Heiligabend!'}
- else{$('#cdN').textContent=now.getDate()+'.';$('#cdT').innerHTML='Frohe<br>Weihnachten!'}
- // calendar
- const cy=now.getFullYear();let c='';
- for(let d=1;d<=24;d++){const k=cy+'12'+pad(d),on=st.days[k]>0,td=k===t;c+=`<span class="${on?'on ':''}${td?'td ':''}${d===24?'x24':''}" title="${d}. Dezember${on?' · geübt':''}">${d}</span>`}
- $('#cal').innerHTML=c;
+ $('#tT').textContent=st.best?`14 questions from every unit. Your best: ${st.best}%${st.pre?` (pretest: ${st.pre.s}%)`:''}.`:'14 questions from every unit. Take it when you finish the lessons and compare it with your pretest.';
+ // last 14 days
+ const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];let c='';
+ for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),on=st.days[k]>0,td=i===0;c+=`<span class="${on?'on ':''}${td?'td':''}" title="${d.getDate()}.${d.getMonth()+1}.${on?' · geübt':''}"><small>${WD[d.getDay()]}</small>${d.getDate()}</span>`}
+ $('#days').innerHTML=c;
  // path
  const O=[0,.8,1,.4,-.4,-1,-.8];
- const next=UNITS.find(u=>!st.done[u.id]);
+ const next=recUnit();
  $('#path').innerHTML=UNITS.map((u,i)=>{
   const m=u.items.filter(it=>box(it.id)>=3).length,frac=m/u.items.length,dn=st.done[u.id]||0;
   return `<div class="node" style="--o:${O[i%O.length]};--nc:${u.c[0]};--nd:${u.c[1]}">
@@ -501,33 +532,36 @@ function renderHome(){
    <div class="nl"><b>${esc(u.de)}</b><span>${esc(u.en)} · ${m}/${u.items.length} sicher</span></div></div>`}).join('');
  // words
  $('#wg').innerHTML=UNITS.map(u=>`<div class="wu" style="--nc:${u.c[0]}"><h3><i><svg viewBox="0 0 40 40">${ICON[u.ic]}</svg></i>${esc(u.de)}</h3>
-  ${u.id==='gram'?`<table class="ak"><tr><th></th><th>Nominativ</th><th>Akkusativ</th></tr><tr><td>der</td><td>der / ein</td><td><b>den / einen</b></td></tr><tr><td>die</td><td>die / eine</td><td>die / eine</td></tr><tr><td>das</td><td>das / ein</td><td>das / ein</td></tr></table><p class="muted">After “Ich möchte …”, “Ich kaufe …”, “Siehst du …” the object is in the accusative. Only der changes.</p>`:''}
+  ${u.id==='gram'?`<table class="ak"><tr><th></th><th>Nominativ</th><th>Akkusativ</th></tr><tr><td>der</td><td>der / ein / kein</td><td><b>den / einen / keinen</b></td></tr><tr><td>die</td><td>die / eine / keine</td><td>die / eine / keine</td></tr><tr><td>das</td><td>das / ein / kein</td><td>das / ein / kein</td></tr></table><p class="muted">After “Ich nehme …”, “Ich möchte …” and “Ich hätte gern …” the food or drink is in the accusative. Only der changes.</p>`:''}
   <ul>${u.items.map(it=>{const b=box(it.id);return `<li>${spk(it.de)}<div><b>${esc(it.de)}</b><span>${esc(it.en)}${it.pl?' · Plural: die '+esc(it.pl):''}</span></div><span class="dots" title="Stufe ${b} von 5">${[1,2,3,4,5].map(n=>`<i class="${n<=b?'f':''}"></i>`).join('')}</span></li>`}).join('')}</ul></div>`).join('');
 }
 
 /* ---------- exercises ---------- */
 function distract(it,f,n){
  const c=shuffle(ALL.filter(x=>x.k!=='g'&&x[f]!==it[f]&&x.en!==it.en&&x.de!==it.de&&(it.k==='s'?x.k==='s':x.k!=='s')&&(it.k==='n'?x.k==='n':true)));
- c.sort((a,b)=>(a.u===it.u?0:1)-(b.u===it.u?0:1));
+ const w=x=>(x.u===it.u?0:1)+(x.k===it.k?0:.6);
+ c.sort((a,b)=>w(a)-w(b));
  const out=[];for(const x of c){if(out.length>=n)break;if(!out.includes(x[f]))out.push(x[f])}
  return out;
 }
 const opts=(it,f)=>shuffle([it[f],...distract(it,f,3)]);
 function extraTiles(it){
  const have=new Set(tok(it.de).map(w=>w.toLowerCase()));
- const pool=shuffle(ALL.filter(x=>x!==it&&x.k!=='g'&&(x.k==='s'||x.k==='p')).sort(()=>0)).sort((a,b)=>(a.u===it.u?0:1)-(b.u===it.u?0:1));
+ const pool=shuffle(ALL.filter(x=>x!==it&&(x.k==='s'||x.k==='p'))).sort((a,b)=>(a.u===it.u?0:1)-(b.u===it.u?0:1));
  const out=[];
  for(const x of pool){for(const w of tok(x.de)){if(out.length>=3)return out;const l=w.toLowerCase();if(!have.has(l)){have.add(l);out.push(w)}}}
  return out;
 }
-function mk(it,lvl){
- if(it.k==='g')return{t:'mc',id:it.id,ins:'Ergänze den Satz',gap:1,q:it.q,opts:shuffle(it.o),a:it.a,sub:it.en,tip:it.why,full:it.de};
+function mk(it,lvl,force){
+ if(it.k==='g')return{t:'mc',id:it.id,u:it.u,ins:'Ergänze den Satz',gap:1,q:it.q,opts:shuffle(it.o),a:it.a,sub:it.en,tip:it.why,full:it.de};
  const T=TTS?['listen']:[],nt=tok(it.de).length;
- let ty;
- if(it.k==='n')ty=lvl<1?['de2en','en2de','art']:lvl<3?['en2de','art','type','de2en',...T]:['type','art','type',...T];
- else if(it.k==='p')ty=lvl<1?['de2en','en2de',...(nt>=3?['build']:[])]:lvl<3?['en2de','de2en',...(nt>=3?['build','build']:['type']),...T]:[...(nt>=3?['build','build']:['type','type']),...T];
- else ty=lvl<1?['de2en','build']:['build','build','de2en',...T];
- const t=pick(ty),base={id:it.id,tip:it.tip||''};
+ let ty=force;
+ if(!ty){
+  if(it.k==='n')ty=lvl<1?['de2en','en2de','art']:lvl<3?['en2de','art','type','de2en',...T]:['type','art','type',...T];
+  else if(it.k==='p')ty=lvl<1?['de2en','en2de',...(nt>=3?['build']:[])]:lvl<3?['en2de','de2en',...(nt>=3?['build','build']:['type']),...T]:[...(nt>=3?['build','build']:['type','type']),...T];
+  else ty=lvl<1?['de2en','build']:['build','build','de2en',...T];
+ }
+ const t=pick(ty),base={id:it.id,u:it.u,tip:it.tip||''};
  if(t==='de2en')return{...base,t:'mc',ins:'Was bedeutet das?',q:it.de,qde:1,opts:opts(it,'en'),a:it.en};
  if(t==='en2de')return{...base,t:'mc',ins:'Wie sagt man das auf Deutsch?',q:it.en,ode:1,opts:opts(it,'de'),a:it.de};
  if(t==='art')return{...base,t:'mc',ins:'der, die oder das?',gap:1,q:'___ '+it.w,sub:it.en,opts:['der','die','das'],a:it.g,full:it.de,tip:it.pl?'Plural: die '+it.pl+(it.tip?' · '+it.tip:''):base.tip};
@@ -543,19 +577,27 @@ function pickItems(pool,n){
  const t=today(),sc=i=>{const p=st.it[i.id];if(!p)return 1+Math.random();return(p.due<=t?0:2.5)+p.b*.5+Math.random()};
  return[...pool].sort((a,b)=>sc(a)-sc(b)).slice(0,n);
 }
+function preEx(it){
+ if(it.k==='g')return mk(it,0);
+ return mk(it,0,it.k==='n'?['de2en','en2de','art']:it.k==='p'?['de2en','en2de']:['de2en']);
+}
 function buildLesson(m,uid){
- let items,pool;
- if(m==='unit'){pool=UNITS.find(u=>u.id===uid).items;items=pickItems(pool,8)}
+ let items,pool,q;
+ if(m==='pre'){
+  q=UNITS.flatMap(u=>{const a=shuffle(u.items.filter(i=>i.k==='n'||i.k==='p')),b=shuffle(u.items.filter(i=>i.k==='s'||i.k==='g'||i.k==='p'));const x=a[0]||b[1],y=b.find(i=>i!==x);return[x,y].filter(Boolean).map(preEx)});
+  return{m,u:'',q,i:0,ok:0,bad:0,xp:0,tot:q.length,sel:null,ck:false,fin:false,pu:{}};
+ }
+ if(m==='unit'){pool=unitBy(uid).items;items=pickItems(pool,8)}
  else if(m==='review'){const seen=ALL.filter(i=>st.it[i.id]),due=dueList();pool=due.length>=6?due:seen;items=pickItems(pool,9)}
  else{pool=ALL;items=shuffle(ALL).slice(0,14)}
- let q=shuffle(items.map(it=>mk(it,m==='test'?3:box(it.id))));
+ q=shuffle(items.map(it=>mk(it,m==='test'?3:box(it.id))));
  if(m!=='test'){const mp=pool.filter(i=>i.k==='n'||i.k==='p');if(mp.length>=4)q.splice(Math.min(3,q.length),0,matchEx(mp))}
  return{m,u:uid||'',q,i:0,ok:0,bad:0,xp:0,tot:q.length,sel:null,ck:false,fin:false};
 }
 
 /* ---------- lesson ---------- */
 let L=null;
-const lb=$('#lb'),go=$('#go'),lf=$('#lf'),fbt=$('#fbt');
+const lb=$('#lb'),go=$('#go'),lf=$('#lf'),fbt=$('#fbt'),skip=$('#skip');
 function openLesson(){document.body.classList.add('inl');$('#ls').hidden=false}
 function closeLesson(){L=null;$('#ls').hidden=true;document.body.classList.remove('inl');renderHome()}
 function start(m,uid){L=buildLesson(m,uid);openLesson();show()}
@@ -565,7 +607,8 @@ function show(){
  $('#pbi').style.width=(L.i/L.q.length*100)+'%';
  $('#lxp').textContent=L.xp+' XP';
  lf.className='lf';fbt.innerHTML='';go.textContent='Prüfen';go.disabled=true;go.style.visibility='';
- let h=`<div class="lw">${ex.re?'<span class="tag">Noch einmal</span>':''}<h2>${esc(ex.ins)}</h2>`;
+ skip.hidden=L.m!=='pre';
+ let h=`<div class="lw">${L.m==='pre'?`<span class="tag pre">Vortest · ${L.i+1} von ${L.q.length}</span>`:''}${ex.re?'<span class="tag">Noch einmal</span>':''}<h2>${esc(ex.ins)}</h2>`;
  if(ex.t==='mc'){
   if(ex.say&&TTS)h+=`<div class="pr"><button class="big" data-say="${esc(ex.say)}" aria-label="Anhören">${SPK}</button><button class="slow" data-say="${esc(ex.say)}" data-slow="1">langsam</button></div>`;
   else h+=`<div class="pr">${ex.qde||ex.say?spk(ex.q):''}<p class="q" id="qq">${ex.gap?gapHTML(ex.q,L.sel!=null?ex.opts[L.sel]:''):esc(ex.q)}</p>${ex.sub?`<p class="sub">${esc(ex.sub)}</p>`:''}</div>`;
@@ -600,7 +643,7 @@ function drawMatch(ex){
 }
 const PRAISE=['Super!','Prima!','Toll!','Sehr gut!','Klasse!','Wunderbar!','Genau!'];
 function feedback(ok,sol,note,tip,de){
- L.ck=true;
+ L.ck=true;skip.hidden=true;
  lf.className='lf '+(ok?'ok':'bad');
  fbt.innerHTML=ok?`<b>${pick(PRAISE)}</b>${note?`<p>${esc(note)}</p>`:''}${tip?`<p class="why">${esc(tip)}</p>`:''}`
   :`<b>Richtige Lösung:</b><p>${de?spk(sol):''}${esc(sol)}</p>${tip?`<p class="why">${esc(tip)}</p>`:''}`;
@@ -610,28 +653,34 @@ function feedback(ok,sol,note,tip,de){
 }
 function result(ex,ok){
  if(!ex.re){if(ok){L.ok++;L.xp+=2}else L.bad++}
+ if(L.m==='pre'){
+  const r=L.pu[ex.u]||(L.pu[ex.u]=[0,0]);r[1]++;if(ok)r[0]++;
+  if(ok&&ex.id&&!st.it[ex.id])st.it[ex.id]={b:2,n:1,w:0,due:addDays(INT[2])};
+  save();return;
+ }
  if(!ok&&!ex.re&&L.m!=='test'){const c=JSON.parse(JSON.stringify(ex));c.re=1;if(c.opts)c.opts=shuffle(c.opts);if(c.tiles){c.tiles=shuffle(c.tiles);c.pk=[]}L.q.push(c)}
  if(!ex.re&&ex.id)grade(ex.id,ok);
  save();
 }
-function check(){
+function check(dunno){
  const ex=L.q[L.i];
  if(ex.t==='mc'){
-  const ok=ex.opts[L.sel]===ex.a;
-  lb.querySelectorAll('.opt').forEach((b,i)=>{b.classList.remove('sel');if(ex.opts[i]===ex.a)b.classList.add('ok');else if(i===L.sel)b.classList.add('no')});
+  const ok=!dunno&&ex.opts[L.sel]===ex.a;
+  lb.querySelectorAll('.opt').forEach((b,i)=>{b.classList.remove('sel');if(ex.opts[i]===ex.a)b.classList.add('ok');else if(i===L.sel&&!dunno)b.classList.add('no')});
   result(ex,ok);
   const sol=ex.full||ex.a,de=!!(ex.full||ex.ode||ex.gap);
   if(ex.gap&&$('#qq'))$('#qq').innerHTML=gapHTML(ex.q,ex.a);
   feedback(ok,sol,ok&&ex.full?ex.full:'',ex.tip,de);
  }else if(ex.t==='type'){
   const v=norm($('#ans').value),A=[ex.a,...ex.alt];let ok=false,note='';
-  if(A.some(a=>norm(a)===v))ok=true;
+  if(dunno){}
+  else if(A.some(a=>norm(a)===v))ok=true;
   else if(A.some(a=>f1(norm(a))===f1(v)||f2(norm(a))===f2(v))){ok=true;note='Almost perfect. Watch the umlauts: '+ex.a}
   else if(ex.w&&(norm(ex.w)===v||f2(norm(ex.w))===f2(v))){ok=true;note='Learn it with the article: '+ex.a}
   $('#ans').readOnly=true;
   result(ex,ok);feedback(ok,ex.a,note,ex.tip,true);
  }else if(ex.t==='build'){
-  const ok=ex.pk.map(i=>ex.tiles[i]).join(' ')===ex.a;
+  const ok=!dunno&&ex.pk.map(i=>ex.tiles[i]).join(' ')===ex.a;
   result(ex,ok);feedback(ok,ex.full,ok?ex.full:'',ex.tip,true);
  }
 }
@@ -640,29 +689,37 @@ function next(){
  if(L.i>=L.q.length)finish();else show();
 }
 function finish(){
- L.fin=true;const t=today();
+ L.fin=true;skip.hidden=true;const t=today();
  const acc=Math.round(L.ok/L.tot*100),bonus=5+(L.bad===0?5:0),gain=L.xp+bonus;
  st.xp+=gain;st.days[t]=(st.days[t]||0)+gain;
  if(st.last!==t){st.streak=st.last===addDays(-1)?st.streak+1:1;st.last=t}
  if(L.m==='unit')st.done[L.u]=(st.done[L.u]||0)+1;
- let head='Lektion geschafft!',sub=L.bad===0?'Perfekt! Keine Fehler.':'Gut gemacht. Mistakes come back in your reviews.';
- if(L.m==='test'){const nb=acc>(st.best||0);st.best=Math.max(st.best||0,acc);head=acc>=90?'Bereit für Weihnachten!':acc>=70?'Sehr gut!':'Weiter üben!';sub=`You scored ${acc}%`+(nb?' — a new best.':'.')}
+ let head='Lektion geschafft!',sub=L.bad===0?'Perfekt! Keine Fehler.':'Gut gemacht. Mistakes come back in your reviews.',extra='';
+ if(L.m==='test'){const nb=acc>(st.best||0);st.best=Math.max(st.best||0,acc);head=acc>=90?'Bereit fürs Restaurant!':acc>=70?'Sehr gut!':'Weiter üben!';sub=`You scored ${acc}%`+(st.pre?`. Your pretest was ${st.pre.s}%`:'')+(nb?'. A new best!':'.')}
  if(L.m==='review')head='Wiederholung fertig!';
+ if(L.m==='pre'){
+  const u={};UNITS.forEach(x=>{const r=L.pu[x.id]||[0,0];u[x.id]=r[1]?Math.round(r[0]/r[1]*100):0});
+  st.pre={s:acc,u,d:t};
+  head='Vortest fertig!';sub=`You scored ${acc}%. Words you got right skip ahead, so your lessons focus on what is new.`;
+  const r=recUnit();
+  extra=`<div class="pu"><h3>Dein Ergebnis</h3>${unitBars(u)}<p class="rec">${r?`Start with: <b>${esc(r.de)}</b>`:'You know a lot already. Try the <b>Abschlusstest</b>.'}</p></div>`;
+ }
  save();
  $('#pbi').style.width='100%';$('#lxp').textContent=gain+' XP';
- lf.className='lf';fbt.innerHTML='';go.textContent='Weiter';go.disabled=false;go.style.visibility='';
- lb.innerHTML=`<div class="lw res"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#b3191f"/><path d="M60 18l11 23 25 3-18 17 5 25-23-12-23 12 5-25-18-17 25-3z" fill="#f0b429"/></svg>
+ lf.className='lf';fbt.innerHTML='';go.textContent=L.m==='pre'?'Los geht’s':'Weiter';go.disabled=false;go.style.visibility='';
+ lb.innerHTML=`<div class="lw res"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#c8312b"/><path d="M60 18l11 23 25 3-18 17 5 25-23-12-23 12 5-25-18-17 25-3z" fill="#e8b923"/></svg>
   <h2>${esc(head)}</h2><p class="muted">${esc(sub)}</p>
-  <div class="rs"><div><b>+${gain}</b><span>XP</span></div><div><b>${acc}%</b><span>richtig</span></div><div><b>${streakNow()}</b><span>Tage Serie</span></div></div></div>`;
+  <div class="rs"><div><b>+${gain}</b><span>XP</span></div><div><b>${acc}%</b><span>richtig</span></div><div><b>${streakNow()}</b><span>Tage Serie</span></div></div>${extra}</div>`;
 }
 
 /* ---------- events ---------- */
-document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,!!s.dataset.slow)}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,!!s.dataset.slow);return}const g=e.target.closest('[data-go]');if(g&&g.dataset.go==='pre')start('pre')});
 $('#path').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)start('unit',b.dataset.u)});
 $('#rB').addEventListener('click',()=>start('review'));
 $('#tB').addEventListener('click',()=>start('test'));
 $('#lx').addEventListener('click',closeLesson);
 go.addEventListener('click',()=>{if(!L)return;if(L.fin){closeLesson();return}if(!L.ck){if(!go.disabled)check()}else next()});
+skip.addEventListener('click',()=>{if(L&&!L.ck&&!L.fin&&L.q[L.i].t!=='match')check(true)});
 lb.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!L||L.fin||b.dataset.say!=null)return;
  const ex=L.q[L.i];
@@ -722,7 +779,7 @@ if(H&&H.ready)H.ready(boot);else boot(H&&H.data||{});
   const[user,db]=await Promise.all([window.claude?.use?.('user'),window.claude?.use?.('db')]);
   if(!user||!db)return;
   const id=await user.id();if(!id)return;
-  REF=db.doc('data/users/'+id+'/progress');
+  REF=db.doc('data/users/'+id+'/restaurant');
   const snap=await Promise.race([REF.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))]);
   if(snap.exists){
    const r=fix(JSON.parse(JSON.stringify(snap.data())));
@@ -731,7 +788,7 @@ if(H&&H.ready)H.ready(boot);else boot(H&&H.data||{});
   }else if(snap.metadata&&snap.metadata.fromCache===false&&st.t)push();
   READY=true;
   S.textContent='Your progress is saved to your account, so you can practise on your phone and computer.';
- }catch(e){REF=REF&&READY?REF:null}
+ }catch(e){if(!READY)REF=null}
 })();
 }
 </script>
