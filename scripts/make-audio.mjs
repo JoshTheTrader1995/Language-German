@@ -1,12 +1,14 @@
 // Generates one German MP3 per course item with ElevenLabs, for each voice.
 // Voices used: f=v3V1d2rk6528UrLKRuy8 (Susi), m=aTTiK3YzK3dXETpuDE2h (Ben), model eleven_multilingual_v2.
-// Usage: EL_MODEL=eleven_multilingual_v2 node scripts/make-audio.mjs <voiceKey>=<voiceId> [<voiceKey>=<voiceId> ...]
+// Usage: [COURSE=kueche] EL_MODEL=eleven_multilingual_v2 node scripts/make-audio.mjs <voiceKey>=<voiceId> [<voiceKey>=<voiceId> ...]
 // The API key is added to requests by the session's proxy (network secret), so none is read here.
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 
 const MODEL=process.env.EL_MODEL||'eleven_turbo_v2_5';
-const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+// COURSE is the course folder relative to the repo root (default: the restaurant course at the root).
+const ROOT=new URL(`../${process.env.COURSE?process.env.COURSE.replace(/\/?$/,'/'):''}`,import.meta.url);
+const html=readFileSync(new URL('index.html',ROOT),'utf8');
 const src=html.slice(html.indexOf('const UNITS=['),html.indexOf('\n];',html.indexOf('const UNITS=['))+3);
 const N=(g,w,en,pl,tip)=>({k:'n',g,w,de:g+' '+w,en,pl,tip});
 const P=(de,en,tip,alt)=>({k:'p',de,en,tip,alt});
@@ -17,12 +19,12 @@ const hash=s=>{let x=5381;for(const c of s)x=((x*33)^c.codePointAt(0))>>>0;retur
 const items=UNITS.flatMap(u=>u.items.map(it=>({id:u.id+'_'+hash(it.de),de:it.de})));
 
 // Text the voice reads instead, where the written form is misread (numbers).
-const SAY={'Das macht 34 Euro.':'Das macht vierunddreißig Euro.'};
+const SAY={'Das macht 34 Euro.':'Das macht vierunddreißig Euro.','200 Gramm Mehl':'zweihundert Gramm Mehl'};
 const voices=process.argv.slice(2).map(a=>a.split('='));
 if(!voices.length){console.error('give voiceKey=voiceId pairs');process.exit(1)}
 let made=0,skipped=0;
 for(const [key,vid] of voices){
-  const dir=new URL(`../audio/${key}/`,import.meta.url);mkdirSync(dir,{recursive:true});
+  const dir=new URL(`audio/${key}/`,ROOT);mkdirSync(dir,{recursive:true});
   for(const it of items){
     const out=new URL(`${it.id}.mp3`,dir);
     if(existsSync(out)){skipped++;continue}
@@ -38,5 +40,5 @@ for(const [key,vid] of voices){
     }
   }
 }
-writeFileSync(new URL('../audio/manifest.json',import.meta.url),JSON.stringify({model:MODEL,voices:voices.map(v=>v[0]),count:items.length}));
+writeFileSync(new URL('audio/manifest.json',ROOT),JSON.stringify({model:MODEL,voices:Object.fromEntries(voices.map(v=>[v[0],v[1]])),count:items.length}));
 console.log(`made ${made}, already there ${skipped}, items ${items.length}`);
