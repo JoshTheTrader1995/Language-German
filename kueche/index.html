@@ -114,6 +114,8 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
 .tts .spk{display:inline-grid}
 .spk svg{width:24px;height:24px;fill:currentColor}
 .foot{font-size:14px;color:var(--mute);margin-top:18px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pg div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}.pg b{display:block;font-size:24px;font-weight:900;line-height:1.1}.pg span{font-size:13px;color:var(--mute);font-weight:700}
+.sv{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:800;color:var(--mute)}.sv i{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}.sv.ok{color:var(--oki)}.sv.ok i{background:#22a05a}.sv.wait i{background:var(--gold)}.sv.err{color:var(--badi)}.sv.err i{background:var(--red)}
 .seg{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .seg button{flex:1 1 120px;min-height:46px;border-radius:12px;border:2px solid var(--tileb);background:var(--tile);box-shadow:0 3px 0 var(--tileb);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .seg button svg{width:20px;height:20px;fill:currentColor}
@@ -198,7 +200,7 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
     <div class="top">
       <span class="chip" title="Tage in Folge"><svg viewBox="0 0 24 24"><path fill="#f2a93b" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/><path fill="#fff3c4" d="M12 13c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z"/></svg><span id="cS">0 Tage Serie</span></span>
       <span class="chip" title="XP heute"><svg viewBox="0 0 24 24"><path fill="#f2a93b" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span id="cX">0 XP heute</span></span>
-      <span class="chip" title="Sicher gelernt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f2a93b"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1f4a47" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="cM">0 sicher</span></span>
+      <span class="chip" title="Gelernt: mindestens einmal richtig beantwortet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f2a93b"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1f4a47" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="cM">0 sicher</span></span>
       <claude-share></claude-share>
     </div>
     <div class="hg">
@@ -261,10 +263,15 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
   <div class="in mg">
     <section aria-labelledby="hp">
       <h2 id="hp">Deine Lektionen</h2>
-      <p class="muted">Tap a circle to start a lesson. The gold ring shows how many words you know well.</p>
+      <p class="muted">Tap a circle to start a lesson. The ring fills as you answer words correctly. A word becomes <b>sicher</b> when you get it right again on later days.</p>
       <div class="path" id="path"></div>
     </section>
     <aside class="side">
+      <div class="card" id="pgC">
+        <h3>Dein Fortschritt</h3>
+        <div class="pg"><div><b id="pL">0</b><span>Lektionen</span></div><div><b id="pW">0</b><span>Wörter gelernt</span></div><div><b id="pX">0</b><span>XP gesamt</span></div></div>
+        <p class="sv" id="sv" role="status"><i></i><span>Fortschritt wird geladen …</span></p>
+      </div>
       <div class="card" id="preC"></div>
       <div class="card">
         <h3>Tagesziel</h3>
@@ -300,7 +307,7 @@ h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin-bottom:6px}
     <h2 id="hw">Wortschatz</h2>
     <p class="muted">Every word and phrase in the course. The dots show how well you know each one<span class="sayhint">; tap the speaker to hear it</span>.</p>
     <div class="wg" id="wg"></div>
-    <p class="foot" id="sync">Your progress is saved in this browser.</p>
+    <p class="foot" id="sync">Your progress is saved after every answer.</p>
   </div>
 </section>
 
@@ -488,12 +495,32 @@ const f2=s=>s.replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/
 const KEY='kuechendeutsch-v1';
 const blank=()=>({t:0,xp:0,streak:0,last:'',best:0,pre:null,days:{},it:{},done:{}});
 const fix=o=>Object.assign(blank(),o||{});
+// Combine two saved states so nothing is lost when one device or tab is behind.
+function merge(a,b){
+ a=fix(a);b=fix(b);const o=blank(),mx=(x,y)=>Math.max(x||0,y||0);
+ o.t=mx(a.t,b.t);o.xp=mx(a.xp,b.xp);o.best=mx(a.best,b.best);
+ const l=(a.last||'')>=(b.last||'')?a:b;o.last=l.last;o.streak=l.streak;
+ o.pre=!a.pre?b.pre:!b.pre?a.pre:((a.pre.d||'')>=(b.pre.d||'')?a.pre:b.pre);
+ for(const k of new Set([...Object.keys(a.days),...Object.keys(b.days)]))o.days[k]=mx(a.days[k],b.days[k]);
+ for(const k of new Set([...Object.keys(a.done),...Object.keys(b.done)]))o.done[k]=mx(a.done[k],b.done[k]);
+ for(const k of new Set([...Object.keys(a.it),...Object.keys(b.it)])){const x=a.it[k],y=b.it[k];o.it[k]=!x?y:!y?x:((y.n||0)>(x.n||0)?y:x)}
+ return o;
+}
 let st=blank();
 try{const r=localStorage.getItem(KEY);if(r)st=fix(JSON.parse(r))}catch(e){}
-let REF=null,READY=false,wT=null,writing=false,again=false;
+let REF=null,READY=false,wT=null,writing=false,again=false,dirty=false,fails=0,SV='load',SVT=0;
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-async function doW(){if(!REF)return;if(writing){again=true;return}writing=true;try{await REF.set(JSON.parse(JSON.stringify(st)))}catch(e){}writing=false;if(again){again=false;doW()}}
-function push(){if(!REF)return;clearTimeout(wT);wT=setTimeout(doW,700)}
+async function doW(){clearTimeout(wT);if(!REF||!READY)return;if(writing){again=true;return}writing=true;dirty=false;setSV('wait');
+ try{await REF.set(JSON.parse(JSON.stringify(st)));fails=0;SVT=Date.now();if(!dirty&&!again)setSV('ok')}
+ catch(e){dirty=true;fails++;setSV('err');wT=setTimeout(doW,Math.min(30000,2000*2**Math.min(fails,4)))}
+ writing=false;if(again){again=false;doW()}}
+function push(){dirty=true;if(!REF||!READY)return;clearTimeout(wT);wT=setTimeout(doW,250)}
+function flush(){if(dirty&&REF&&READY)doW()}
+function setSV(s){SV=s;const e=document.getElementById('sv');if(!e)return;
+ const tm=SVT?new Date(SVT).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'';
+ const T={load:'Fortschritt wird geladen …',wait:'Wird gespeichert …',ok:'Gespeichert in deinem Konto'+(tm?' · '+tm+' Uhr':''),err:'Saved on this device. Retrying the save to your account …',local:'Saved in this browser only'};
+ e.className='sv '+(s==='ok'?'ok':s==='err'?'err':s==='load'||s==='wait'?'wait':'');e.lastElementChild.textContent=T[s]||''}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 function save(){st.t=Date.now();saveLocal();if(READY)push()}
 function grade(id,ok){
  const p=st.it[id]||{b:0,n:0,w:0,due:today()};
@@ -504,6 +531,7 @@ function grade(id,ok){
 }
 const box=id=>st.it[id]?st.it[id].b:0;
 const dueList=()=>ALL.filter(i=>st.it[i.id]&&st.it[i.id].due<=today());
+function touchDay(xp){const t=today();st.xp+=xp;st.days[t]=(st.days[t]||0)+xp;if(st.last!==t){st.streak=st.last===addDays(-1)?st.streak+1:1;st.last=t}}
 const streakNow=()=>(st.last===today()||st.last===addDays(-1))?st.streak:0;
 const unitBy=id=>UNITS.find(u=>u.id===id);
 
@@ -532,10 +560,11 @@ function recUnit(){
 }
 const unitBars=u=>UNITS.map(x=>{const v=u[x.id]??0;return `<div class="ur"><span>${esc(x.de)}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}%</b></div>`}).join('');
 function renderHome(){
- const t=today(),xpT=st.days[t]||0,mast=ALL.filter(i=>box(i.id)>=3).length,s=streakNow();
+ const t=today(),xpT=st.days[t]||0,mast=ALL.filter(i=>box(i.id)>=1).length,s=streakNow();
  $('#cS').textContent=s+(s===1?' Tag':' Tage')+' Serie';
  $('#cX').textContent=xpT+' XP heute';
- $('#cM').textContent=mast+' von '+ALL.length+' sicher';
+ $('#cM').textContent=mast+' von '+ALL.length+' gelernt';
+ $('#pL').textContent=Object.values(st.done).reduce((a,b)=>a+b,0);$('#pW').textContent=mast;$('#pX').textContent=st.xp;setSV(SV);
  // hero figure
  if(!st.pre){
   $('#hf').innerHTML=`<button class="btn gold" data-go="pre">Vortest starten</button><small>16 questions · about 4 minutes · see what you already know</small>`;
@@ -565,7 +594,7 @@ function renderHome(){
  const O=[0,.8,1,.4,-.4,-1,-.8];
  const next=recUnit();
  $('#path').innerHTML=UNITS.map((u,i)=>{
-  const m=u.items.filter(it=>box(it.id)>=3).length,frac=m/u.items.length,dn=st.done[u.id]||0;
+  const m=u.items.filter(it=>box(it.id)>=3).length,g=u.items.filter(it=>box(it.id)>=1).length,frac=u.items.reduce((a,it)=>a+Math.min(box(it.id),3),0)/(3*u.items.length),dn=st.done[u.id]||0;
   return `<div class="node" style="--o:${O[i%O.length]};--nc:${u.c[0]};--nd:${u.c[1]}">
    ${next===u?'<div class="bub">Start</div>':''}
    <button class="nb" data-u="${u.id}" aria-label="Lektion: ${esc(u.de)}">
@@ -573,7 +602,7 @@ function renderHome(){
     <span class="disc"><svg viewBox="0 0 40 40">${ICON[u.ic]}</svg></span>
     ${dn?`<span class="crown">${dn}×</span>`:''}
    </button>
-   <div class="nl"><b>${esc(u.de)}</b><span>${esc(u.en)} · ${m}/${u.items.length} sicher</span></div></div>`}).join('');
+   <div class="nl"><b>${esc(u.de)}</b><span>${esc(u.en)} · ${g}/${u.items.length} gelernt${m?` · ${m} sicher`:''}</span></div></div>`}).join('');
  // words
  $('#wg').innerHTML=UNITS.map(u=>`<div class="wu" style="--nc:${u.c[0]}"><h3><i><svg viewBox="0 0 40 40">${ICON[u.ic]}</svg></i>${esc(u.de)}</h3>
   ${u.id==='gram'?`<table class="ak"><tr><th></th><th>Nominativ</th><th>Akkusativ</th></tr><tr><td>der</td><td>der / ein / kein</td><td><b>den / einen / keinen</b></td></tr><tr><td>die</td><td>die / eine / keine</td><td>die / eine / keine</td></tr><tr><td>das</td><td>das / ein / kein</td><td>das / ein / kein</td></tr></table><p class="muted">After “Ich nehme …”, “Ich möchte …” and “Ich hätte gern …” the food or drink is in the accusative. Only der changes.</p>`:''}
@@ -643,7 +672,7 @@ function buildLesson(m,uid){
 let L=null;
 const lb=$('#lb'),go=$('#go'),lf=$('#lf'),fbt=$('#fbt'),skip=$('#skip');
 function openLesson(){document.body.classList.add('inl');$('#ls').hidden=false}
-function closeLesson(){L=null;$('#ls').hidden=true;document.body.classList.remove('inl');renderHome()}
+function closeLesson(){flush();L=null;$('#ls').hidden=true;document.body.classList.remove('inl');renderHome()}
 function start(m,uid){L=buildLesson(m,uid);openLesson();show()}
 function gapHTML(q,fill){const[a,b]=q.split('___');return esc(a)+`<span class="blank">${fill?esc(fill):'&nbsp;'}</span>`+esc(b)}
 function show(){
@@ -696,7 +725,7 @@ function feedback(ok,sol,note,tip,de){
  if(de&&ok)say(sol);
 }
 function result(ex,ok){
- if(!ex.re){if(ok){L.ok++;L.xp+=2}else L.bad++}
+ if(!ex.re){if(ok){L.ok++;L.xp+=2;touchDay(2)}else L.bad++}
  if(L.m==='pre'){
   const r=L.pu[ex.u]||(L.pu[ex.u]=[0,0]);r[1]++;if(ok)r[0]++;
   if(ok&&ex.id&&!st.it[ex.id])st.it[ex.id]={b:2,n:1,w:0,due:addDays(INT[2])};
@@ -735,8 +764,7 @@ function next(){
 function finish(){
  L.fin=true;skip.hidden=true;const t=today();
  const acc=Math.round(L.ok/L.tot*100),bonus=5+(L.bad===0?5:0),gain=L.xp+bonus;
- st.xp+=gain;st.days[t]=(st.days[t]||0)+gain;
- if(st.last!==t){st.streak=st.last===addDays(-1)?st.streak+1:1;st.last=t}
+ touchDay(bonus);
  if(L.m==='unit')st.done[L.u]=(st.done[L.u]||0)+1;
  let head='Lektion geschafft!',sub=L.bad===0?'Perfekt! Keine Fehler.':'Gut gemacht. Mistakes come back in your reviews.',extra='';
  if(L.m==='test'){const nb=acc>(st.best||0);st.best=Math.max(st.best||0,acc);head=acc>=90?'Bereit für die Küche!':acc>=70?'Sehr gut!':'Weiter üben!';sub=`You scored ${acc}%`+(st.pre?`. Your pretest was ${st.pre.s}%`:'')+(nb?'. A new best!':'.')}
@@ -748,7 +776,7 @@ function finish(){
   const r=recUnit();
   extra=`<div class="pu"><h3>Dein Ergebnis</h3>${unitBars(u)}<p class="rec">${r?`Start with: <b>${esc(r.de)}</b>`:'You know a lot already. Try the <b>Abschlusstest</b>.'}</p></div>`;
  }
- save();
+ save();flush();
  $('#pbi').style.width='100%';$('#lxp').textContent=gain+' XP';
  lf.className='lf';fbt.innerHTML='';go.textContent=L.m==='pre'?'Los geht’s':'Weiter';go.disabled=false;go.style.visibility='';
  lb.innerHTML=`<div class="lw res"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#2f7f7a"/><path d="M60 18l11 23 25 3-18 17 5 25-23-12-23 12 5-25-18-17 25-3z" fill="#f2a93b"/></svg>
@@ -818,22 +846,21 @@ if(H&&H.ready)H.ready(boot);else boot(H&&H.data||{});
  if(TTS||AUDIO){document.documentElement.classList.add('tts');document.body.classList.add('tts')}
  else{const h=document.querySelector('.sayhint');if(h)h.remove()}})();
 
-(async()=>{
- const S=$('#sync');
+(async function connect(n){
+ const S=$('#sync');n=n||0;
  try{
   const[user,db]=await Promise.all([window.claude?.use?.('user'),window.claude?.use?.('db')]);
-  if(!user||!db)return;
-  const id=await user.id();if(!id)return;
+  if(!user||!db){setSV('local');return}
+  const id=await user.id();if(!id){setSV('local');return}
   REF=db.doc('data/users/'+id+'/kueche');
-  const snap=await Promise.race([REF.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))]);
-  if(snap.exists){
-   const r=fix(JSON.parse(JSON.stringify(snap.data())));
-   if((r.t||0)>(st.t||0)){st=r;saveLocal();if(!L)renderHome()}
-   else if((st.t||0)>(r.t||0))push();
-  }else if(snap.metadata&&snap.metadata.fromCache===false&&st.t)push();
-  READY=true;
-  S.textContent='Your progress is saved to your account, so you can practise on your phone and computer.';
- }catch(e){if(!READY)REF=null}
+  const snap=await Promise.race([REF.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),15000))]);
+  const remote=snap.exists?fix(JSON.parse(JSON.stringify(snap.data()))):null;
+  const m=remote?merge(st,remote):st,changed=JSON.stringify(m)!==JSON.stringify(remote);
+  st=m;saveLocal();READY=true;SVT=remote?Date.now():0;
+  if(!L)renderHome();
+  if(changed&&(st.t||Object.keys(st.it).length))push();else setSV('ok');
+  S.textContent='Your progress is saved to your account after every answer, so you can practise on your phone and computer.';
+ }catch(e){READY=false;REF=null;setSV('err');setTimeout(()=>connect(n+1),Math.min(30000,3000*(n+1)))}
 })();
 }
 </script>
